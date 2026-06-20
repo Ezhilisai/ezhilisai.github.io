@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ezhilisai Arasu · Senior Frontend & AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #e2e6f0;
+  --text: #0c0f1e;
+  --text2: #5a6380;
+  --text3: #9aa0b8;
+  --accent: #ae0909;
+  --accent2: #ff7200;
+  --grad: linear-gradient(135deg, #ae0909 0%, #e84040 50%, #ff7200 100%);
+  --grad2: linear-gradient(135deg, #ae0909, #ff7200);
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.1);
+  --nav-h: 64px;
+  --radius: 16px;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg: #070b14;
+  --surface: #0d1424;
+  --surface2: #111827;
+  --border: #1c2840;
+  --text: #e8edf8;
+  --text2: #8892aa;
+  --text3: #4a5568;
+  --shadow: 0 2px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 32px;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav-logo {
+  font-weight: 800; font-size: 18px;
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+.nav-links { display: flex; gap: 8px; margin: 0 auto; }
+.nav-link {
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  text-decoration: none; padding: 6px 14px; border-radius: 20px;
+  transition: .15s;
+}
+.nav-link:hover { color: var(--accent); background: var(--surface2); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.theme-toggle {
+  width: 44px; height: 24px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; cursor: pointer;
+  position: relative; transition: var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--grad);
+  transition: transform var(--transition);
+}
+[data-theme="dark"] .theme-toggle::after { transform: translateX(20px); }
+.theme-icon { font-size: 14px; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: calc(var(--nav-h) + 40px) 24px 80px;
+  text-align: center;
+}
+#hero-canvas {
+  position: absolute; inset: 0; z-index: 0;
+  opacity: 0.4;
+}
+[data-theme="dark"] #hero-canvas { opacity: 0.6; }
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; color: var(--text2);
+  margin-bottom: 28px;
+  animation: fadeDown .6s ease both;
+}
+.hero-badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--grad);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.7} }
+
+.hero-name {
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 900; letter-spacing: -2px; line-height: 1.05;
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  animation: fadeUp .7s .1s ease both;
+}
+.hero-sub {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--text2); margin-bottom: 8px;
+  animation: fadeUp .7s .2s ease both;
+}
+.hero-role-wrap {
+  font-size: clamp(20px, 3.5vw, 36px);
+  font-weight: 700; color: var(--text);
+  min-height: 48px; margin-bottom: 28px;
+  animation: fadeUp .7s .3s ease both;
+}
+.hero-role-cursor {
+  display: inline-block;
+  width: 3px; height: 1em;
+  background: var(--accent);
+  margin-left: 4px; vertical-align: middle;
+  animation: blink 1s infinite;
+}
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+.hero-desc {
+  font-size: 15px; color: var(--text2); max-width: 580px; margin: 0 auto 36px;
+  line-height: 1.7;
+  animation: fadeUp .7s .4s ease both;
+}
+.hero-ctas {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp .7s .5s ease both;
+}
+.btn-primary {
+  background: var(--grad); color: #fff;
+  padding: 12px 28px; border-radius: 28px;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: .2s; box-shadow: 0 4px 20px rgba(174,9,9,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(174,9,9,0.4); }
+.btn-outline {
+  background: transparent; color: var(--text);
+  padding: 12px 28px; border-radius: 28px;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none; border: 1.5px solid var(--border); cursor: pointer;
+  transition: .2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* flash badge */
+.flash-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg,#fbbf24,#f59e0b);
+  color: #78350f; padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; margin-top: 20px;
+  animation: fadeUp .7s .6s ease both;
+}
+
+
+/* ── STATS ── */
+#stats {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 24px;
+}
+.stats-grid {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
+}
+.stat-item {
+  text-align: center; padding: 20px;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-val {
+  font-size: clamp(32px,5vw,52px); font-weight: 900;
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.stat-lbl { font-size: 13px; color: var(--text2); margin-top: 6px; font-weight: 500; }
+
+/* ── SECTIONS ── */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.section-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800; letter-spacing: -1px;
+  color: var(--text); margin-bottom: 16px;
+}
+.section-sub { font-size: 15px; color: var(--text2); max-width: 560px; line-height: 1.7; margin-bottom: 48px; }
+
+/* ── SKILLS ── */
+#skills { background: var(--bg); }
+.skills-groups { display: flex; flex-direction: column; gap: 28px; }
+.skill-group-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text3); margin-bottom: 12px;
+}
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 7px 16px; border-radius: 20px;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  transition: .2s; cursor: default;
+}
+.pill:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--surface2);
+  transform: translateY(-2px);
+}
+.pill.hot {
+  background: var(--grad); color: #fff; border-color: transparent;
+  font-weight: 600;
+}
+.pill.hot:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--surface); }
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 2px; background: var(--border);
+}
+.tl-item {
+  position: relative; margin-bottom: 48px; opacity: 0; transform: translateX(-20px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+.tl-dot {
+  position: absolute; left: -34px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--grad); border: 3px solid var(--bg);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.tl-item:first-child .tl-dot { box-shadow: 0 0 0 3px var(--accent), 0 0 12px rgba(174,9,9,0.5); }
+.tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.tl-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.tl-period {
+  font-size: 12px; font-weight: 600; color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap; padding-top: 2px;
+}
+.tl-company { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.tl-points { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.tl-points li {
+  font-size: 14px; color: var(--text2); line-height: 1.6;
+  padding-left: 16px; position: relative;
+}
+.tl-points li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+}
+.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tl-tag {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 10px;
+  background: var(--surface2); color: var(--text3); border: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── AI PROJECTS ── */
+#projects { background: var(--bg); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+.proj-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  transition: .2s; opacity: 0; transform: translateY(20px);
+  transition: opacity .5s ease, transform .5s ease, box-shadow .2s;
+}
+.proj-card.visible { opacity: 1; transform: translateY(0); }
+.proj-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.proj-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--grad); display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 16px;
+}
+.proj-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.proj-company { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.proj-desc { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 16px; }
+.proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-tag {
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+  background: rgba(174,9,9,0.08); color: var(--accent);
+  border: 1px solid rgba(174,9,9,0.15);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--surface);
+  text-align: center;
+}
+.contact-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 24px; padding: 56px 40px;
+  max-width: 600px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+.contact-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad);
+}
+.contact-title { font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+.contact-sub { font-size: 15px; color: var(--text2); margin-bottom: 32px; line-height: 1.6; }
+.contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.contact-link {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 10px 20px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; color: var(--text2);
+  text-decoration: none; transition: .2s;
+}
+.contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding: 24px; text-align: center;
+  font-size: 12px; color: var(--text3);
+}
+.footer-grad {
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px) {
+  .nav-links { display: none; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .stat-item:last-child { border-bottom: none; }
+  .proj-grid { grid-template-columns: 1fr; }
+  nav { padding: 0 20px; }
+  section { padding: 60px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">E·A·T</div>
+  <div class="nav-links">
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#projects" class="nav-link">AI Projects</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-right">
+    <span class="theme-icon" id="themeIcon">☀️</span>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> Portfolio · ezhilisai.com</div>
+    <h1 class="hero-name">Ezhilisai Arasu</h1>
+    <p class="hero-sub">Thirunavukkarasu · Dunwoody, GA · 13 Years Experience</p>
+    <div class="hero-role-wrap">
+      <span id="typewriter"></span><span class="hero-role-cursor"></span>
+    </div>
+    <p class="hero-desc">
+      Senior Frontend Engineer turned AI Engineer. I build production-grade systems — from Angular UIs to AWS Bedrock AI Agents — solo, fast, and at scale.
+    </p>
+    <div class="hero-ctas">
+      <a href="mailto:ezhil.ab3@gmail.com" class="btn-primary">✉ Get in Touch</a>
+      <a href="https://linkedin.com/in/ezhilisai-arasu-thirunavukkarasu-85151032" target="_blank" class="btn-outline">LinkedIn →</a>
+    </div>
+    <div><span class="flash-badge">⚡ Nicknamed "Flash" for delivery speed</span></div>
+  </div>
+
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-val" data-target="13">0</div>
+      <div class="stat-lbl">Years of Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">$100K+</div>
+      <div class="stat-lbl">Operational Cost Savings</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" data-target="2">0</div>
+      <div class="stat-lbl">Months — Zero to Production</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag">Core Skills</div>
+    <h2 class="section-title">What I Build With</h2>
+    <p class="section-sub">From agentic AI systems to high-performance frontend — across the full stack.</p>
+    <div class="skills-groups">
+      <div>
+        <div class="skill-group-label">🤖 AI Engineering</div>
+        <div class="skill-pills">
+          <span class="pill hot">AWS Bedrock</span>
+          <span class="pill hot">AI Agents</span>
+          <span class="pill hot">Tool Use</span>
+          <span class="pill hot">Tool Executor</span>
+          <span class="pill hot">SSE Streaming</span>
+          <span class="pill hot">Kiro IDE</span>
+          <span class="pill">AWS Q Developer</span>
+          <span class="pill">Prompt Engineering</span>
+          <span class="pill">Agentic AI</span>
+          <span class="pill">Spec-Driven Dev</span>
+          <span class="pill">Vibe Coding</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">⚡ Frontend</div>
+        <div class="skill-pills">
+          <span class="pill hot">Angular</span>
+          <span class="pill hot">TypeScript</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">Responsive Design</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">🛠 Backend & Cloud</div>
+        <div class="skill-pills">
+          <span class="pill">Node.js</span>
+          <span class="pill">AWS Lambda</span>
+          <span class="pill">ExpressJS</span>
+          <span class="pill">PostgreSQL</span>
+          <span class="pill">AWS RDS</span>
+          <span class="pill">Python</span>
+          <span class="pill">Java / J2EE</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">🔧 Tools</div>
+        <div class="skill-pills">
+          <span class="pill">GitHub</span>
+          <span class="pill">GitLab</span>
+          <span class="pill">VS Code</span>
+          <span class="pill">Kiro IDE</span>
+          <span class="pill">devSpace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-tag">Work Experience</div>
+    <h2 class="section-title">Career Timeline</h2>
+    <p class="section-sub">13 years across enterprise frontend, AI engineering, and full-stack delivery.</p>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-title">Full Stack Developer (Senior)</div>
+          <div class="tl-period">Oct 2022 — Present</div>
+        </div>
+        <div class="tl-company">Mphasis Corporation · Client: Delta Air Lines, Atlanta, GA · On-site</div>
+        <ul class="tl-points">
+          <li>Built an AI Assistant Agent on AWS Bedrock using Tool Use & Tool Executor patterns for dynamic API orchestration.</li>
+          <li>Implemented SSE to stream real-time AI responses token-by-token from Bedrock to Angular UI — ChatGPT-like UX.</li>
+          <li>Architected and delivered a complete frontend solo — no Figma — from zero to production in 2 months.</li>
+          <li>Adopted Kiro IDE for spec-driven agentic full stack development (Angular, Node.js, Lambda, AWS infrastructure).</li>
+          <li>Modernized a legacy system, reducing costs to under 1% of original — $100K+ in savings.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">AWS Bedrock</span><span class="tl-tag">Angular</span>
+          <span class="tl-tag">SSE</span><span class="tl-tag">Node.js</span>
+          <span class="tl-tag">Lambda</span><span class="tl-tag">Kiro IDE</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-title">Senior Software Engineer</div>
+          <div class="tl-period">Feb 2018 — Oct 2022</div>
+        </div>
+        <div class="tl-company">Mphasis Limited · Chennai, India</div>
+        <ul class="tl-points">
+          <li>Led frontend development for enterprise applications using Angular, TypeScript, HTML5, and CSS3.</li>
+          <li>Mentored junior engineers and established frontend coding standards across the team.</li>
+          <li>Ensured production stability through proactive incident resolution and performance tuning.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">Angular</span><span class="tl-tag">TypeScript</span><span class="tl-tag">Team Lead</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-title">Technology Consultant</div>
+          <div class="tl-period">Mar 2017 — Feb 2018</div>
+        </div>
+        <div class="tl-company">DXC Technology · Chennai, India</div>
+        <ul class="tl-points">
+          <li>Developed enterprise frontend modules using Angular, TypeScript, HTML, and CSS.</li>
+          <li>Delivered production support and performance improvements for client-facing applications.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">Angular</span><span class="tl-tag">TypeScript</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-title">Software Engineer</div>
+          <div class="tl-period">Jul 2015 — Feb 2017</div>
+        </div>
+        <div class="tl-company">3i Infotech · Chennai, India</div>
+        <ul class="tl-points">
+          <li>Built web applications using AngularJS, HTML, CSS, JavaScript, Java, J2EE, JSF, and PrimeFaces.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">AngularJS</span><span class="tl-tag">Java</span><span class="tl-tag">J2EE</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-title">Software Developer</div>
+          <div class="tl-period">Nov 2013 — Jun 2015</div>
+        </div>
+        <div class="tl-company">BTE Consulting Solutions · Chennai, India</div>
+        <ul class="tl-points">
+          <li>Developed responsive websites and web applications using HTML, CSS, JavaScript, Java, J2EE, JSF, and PrimeFaces.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">HTML/CSS</span><span class="tl-tag">JavaScript</span><span class="tl-tag">Java</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-tag">AI Engineering</div>
+    <h2 class="section-title">AI Projects</h2>
+    <p class="section-sub">Production AI systems built on AWS Bedrock — real users, real impact.</p>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-icon">🤖</div>
+        <div class="proj-title">AI Assistant Agent — AWS Bedrock</div>
+        <div class="proj-company">Delta Air Lines · Mphasis Corporation</div>
+        <p class="proj-desc">
+          Conversational AI Agent using Tool Use (function calling) to dynamically route user intent to backend APIs.
+          Built a Tool Executor layer that intercepts Bedrock tool-call responses, dispatches to microservices, and
+          feeds results back into LLM context for coherent multi-turn conversations.
+        </p>
+        <div class="proj-stack">
+          <span class="proj-tag">AWS Bedrock</span>
+          <span class="proj-tag">Tool Use</span>
+          <span class="proj-tag">Tool Executor</span>
+          <span class="proj-tag">SSE</span>
+          <span class="proj-tag">Angular</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">Lambda</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon">⚡</div>
+        <div class="proj-title">Real-time SSE Streaming UI</div>
+        <div class="proj-company">Delta Air Lines · Mphasis Corporation</div>
+        <p class="proj-desc">
+          Delivered real-time token-by-token AI response streaming from AWS Bedrock directly to Angular UI
+          via Server-Sent Events — a seamless, no-reload ChatGPT-like experience in an enterprise production environment.
+        </p>
+        <div class="proj-stack">
+          <span class="proj-tag">SSE</span>
+          <span class="proj-tag">AWS Bedrock</span>
+          <span class="proj-tag">Angular</span>
+          <span class="proj-tag">TypeScript</span>
+          <span class="proj-tag">Node.js</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon">🧠</div>
+        <div class="proj-title">Agentic Development — Kiro IDE</div>
+        <div class="proj-company">Personal Practice & Production Work</div>
+        <p class="proj-desc">
+          1+ year of daily production use of Kiro IDE — spec-driven agentic development converting natural language
+          specs into Angular, Node.js, and Lambda production code. Early adopter actively deepening expertise in
+          foundation models, prompt design, and multi-step agentic orchestration.
+        </p>
+        <div class="proj-stack">
+          <span class="proj-tag">Kiro IDE</span>
+          <span class="proj-tag">AWS Q Developer</span>
+          <span class="proj-tag">Spec-Driven Dev</span>
+          <span class="proj-tag">Angular</span>
+          <span class="proj-tag">Lambda</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-card">
+      <div style="font-size:40px;margin-bottom:16px">👋</div>
+      <div class="contact-title">Let's Connect</div>
+      <p class="contact-sub">Open to senior frontend, AI engineering, and full-stack opportunities. Based in Dunwoody, GA — H-1B holder with I-140 approved.</p>
+      <div class="contact-links">
+        <a href="mailto:ezhil.ab3@gmail.com" class="contact-link">✉ ezhil.ab3@gmail.com</a>
+        <a href="https://linkedin.com/in/ezhilisai-arasu-thirunavukkarasu-85151032" target="_blank" class="contact-link">in LinkedIn</a>
+        <a href="tel:+14709794564" class="contact-link">📞 +1 (470) 979-4564</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by <span class="footer-grad">Ezhilisai Arasu Thirunavukkarasu</span> · ezhilisai.com · 2025</p>
+  <p style="margin-top:6px">Senior Frontend Engineer · AI Engineer · AWS Bedrock · 13 Years</p>
+</footer>
+
+<script>
+// ── THEME TOGGLE ──
+const toggle = document.getElementById('themeToggle');
+const icon   = document.getElementById('themeIcon');
+const saved  = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', saved);
+icon.textContent = saved === 'dark' ? '🌙' : '☀️';
+
+toggle.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  icon.textContent = next === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('theme', next);
+  drawCanvas();
+});
+
+// ── TYPEWRITER ──
+const roles = [
+  'Senior Frontend Engineer',
+  'AI Engineer',
+  'AWS Bedrock Developer',
+  'Angular Expert',
+  'Full Stack Developer',
+  'Agentic AI Builder',
+];
+let ri = 0, ci = 0, deleting = false;
+const tw = document.getElementById('typewriter');
+function type() {
+  const word = roles[ri];
+  tw.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+  if (!deleting && ci > word.length)      { setTimeout(()=>deleting=true, 1800); }
+  else if (deleting && ci < 0)            { deleting=false; ri=(ri+1)%roles.length; ci=0; }
+  setTimeout(type, deleting ? 45 : 90);
+}
+setTimeout(type, 800);
+
+// ── HERO CANVAS ──
+const canvas = document.getElementById('hero-canvas');
+const ctx    = canvas.getContext('2d');
+let W, H, dots = [];
+
+function resize() {
+  W = canvas.width  = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+
+function initDots() {
+  dots = [];
+  const n = Math.floor((W * H) / 8000);
+  for (let i = 0; i < n; i++) {
+    dots.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4,
+      r: Math.random()*2+1
+    });
+  }
+}
+
+function drawCanvas() {
+  resize(); initDots();
+}
+
+let raf;
+function animate() {
+  raf = requestAnimationFrame(animate);
+  ctx.clearRect(0, 0, W, H);
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const dotColor = dark ? 'rgba(255,120,50,' : 'rgba(174,9,9,';
+  const lineColor = dark ? 'rgba(255,120,50,' : 'rgba(174,9,9,';
+
+  dots.forEach(d => {
+    d.x += d.vx; d.y += d.vy;
+    if (d.x < 0 || d.x > W) d.vx *= -1;
+    if (d.y < 0 || d.y > H) d.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    ctx.fillStyle = dotColor + '0.6)';
+    ctx.fill();
+  });
+
+  // Connect nearby dots
+  for (let i = 0; i < dots.length; i++) {
+    for (let j = i + 1; j < dots.length; j++) {
+      const dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(dots[i].x, dots[i].y);
+        ctx.lineTo(dots[j].x, dots[j].y);
+        ctx.strokeStyle = lineColor + (1 - dist/120) * 0.3 + ')';
+        ctx.lineWidth = .8;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+window.addEventListener('resize', drawCanvas);
+drawCanvas();
+animate();
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target) {
+  let cur = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur;
+    if (cur >= target) clearInterval(timer);
+  }, 40);
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Counter
+      const val = e.target.querySelector ? null : null;
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.tl-item, .proj-card').forEach(el => observer.observe(el));
+
+// Stat counters
+const statObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const els = e.target.querySelectorAll('[data-target]');
+      els.forEach(el => animateCounter(el, parseInt(el.dataset.target)));
+      statObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+statObs.observe(document.getElementById('stats'));
+
+
+</script>
+</body>
+</html>
